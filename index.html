@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compact 3D-printed TV stand designed in Fusion 360 and optimized for FDM manufacturing.">
+  <title>Compact 3D-Printed TV Stand | Design Iteration Project</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #121722;
+      --panel-2: #171d29;
+      --text: #eef2f8;
+      --muted: #9ba7b7;
+      --line: #273043;
+      --accent: #7dd3fc;
+      --accent-2: #a7f3d0;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(125,211,252,.09), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11,14,20,.82);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap {
+      min-height: 58px; display:flex; align-items:center; justify-content:space-between; gap:20px;
+    }
+    nav strong { letter-spacing: .02em; }
+    nav .links { display:flex; gap:18px; flex-wrap:wrap; }
+    nav .links a { color: var(--muted); text-decoration:none; font-size:.93rem; }
+    nav .links a:hover { color: var(--text); }
+    header { padding: 90px 0 58px; }
+    .eyebrow {
+      color: var(--accent); text-transform:uppercase; letter-spacing:.16em; font-weight:800; font-size:.78rem;
+    }
+    h1 {
+      margin: 10px 0 16px; max-width: 850px;
+      font-size: clamp(2.4rem, 7vw, 5.4rem); line-height:.98; letter-spacing:-.055em;
+    }
+    .lede { max-width: 790px; color: var(--muted); font-size:1.15rem; }
+    .hero-stats {
+      margin-top: 38px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+    }
+    .stat {
+      border:1px solid var(--line); background:linear-gradient(180deg,var(--panel-2),var(--panel));
+      border-radius:16px; padding:22px;
+    }
+    .stat .big { font-size:2rem; font-weight:850; letter-spacing:-.035em; }
+    .stat .label { color:var(--muted); font-size:.92rem; }
+    section { padding: 58px 0; border-top:1px solid var(--line); }
+    h2 { font-size:2rem; letter-spacing:-.035em; margin:0 0 14px; }
+    h3 { margin: 0 0 8px; font-size:1.22rem; }
+    p { margin: 0 0 16px; }
+    .muted { color:var(--muted); }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .card {
+      border:1px solid var(--line); background:var(--panel); border-radius:16px; overflow:hidden;
+    }
+    .card .body { padding:20px; }
+    .card img { display:block; width:100%; height:auto; background:#fff; }
+    .badge {
+      display:inline-block; border:1px solid var(--line); background:var(--panel-2);
+      border-radius:999px; padding:4px 10px; color:var(--muted); font-size:.8rem; margin-bottom:9px;
+    }
+    .process {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:24px;
+    }
+    .step {
+      border:1px solid var(--line); background:var(--panel); border-radius:14px; padding:18px;
+    }
+    .step b { display:block; color:var(--accent); margin-bottom:4px; }
+    table {
+      width:100%; border-collapse:collapse; margin-top:22px; background:var(--panel);
+      border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    }
+    th,td { padding:14px 16px; border-bottom:1px solid var(--line); text-align:left; }
+    th { color:var(--muted); font-size:.84rem; text-transform:uppercase; letter-spacing:.06em; background:var(--panel-2); }
+    tr:last-child td { border-bottom:0; }
+    td:last-child { color:var(--accent-2); font-weight:800; }
+    .callout {
+      margin-top:24px; border-left:3px solid var(--accent); padding:18px 20px; background:var(--panel);
+      border-radius:0 12px 12px 0;
+    }
+    .dimensions {
+      display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;
+    }
+    .dimensions span {
+      border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:8px 12px;
+    }
+    footer { padding:40px 0 64px; color:var(--muted); font-size:.9rem; }
+    @media (max-width: 760px) {
+      .hero-stats, .grid-2, .process { grid-template-columns:1fr; }
+      nav .links { display:none; }
+      header { padding-top:62px; }
+      table { font-size:.86rem; }
+      th,td { padding:10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <strong>TV Stand / DfAM Project</strong>
+      <div class="links">
+        <a href="#problem">Problem</a>
+        <a href="#iterations">Iterations</a>
+        <a href="#results">Results</a>
+        <a href="#takeaways">Takeaways</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Fusion 360 · FDM Additive Manufacturing · Design Iteration</div>
+      <h1>Compact 3D-Printed TV Stand</h1>
+      <p class="lede">
+        A practical design project created because commercially available TV stands did not fit a small tabletop.
+        The first CAD iteration used hexagonal cutouts to reduce material, but slicer analysis showed that the
+        geometry increased perimeter generation, filament use, and print time. A second iteration redesigned the
+        part around the realities of FDM manufacturing.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat"><div class="big">48.8%</div><div class="label">lower estimated print time</div></div>
+        <div class="stat"><div class="big">34.8%</div><div class="label">less filament by mass</div></div>
+        <div class="stat"><div class="big">$3.54</div><div class="label">lower estimated material cost per print</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="problem">
+      <div class="wrap">
+        <h2>The problem</h2>
+        <p class="muted">
+          I needed a TV stand with a smaller footprint for a limited tabletop area and could not find an off-the-shelf
+          option that met the space requirement. I used the project as an opportunity to build my Fusion 360 skills
+          and create a purpose-built solution that could be manufactured on an FDM 3D printer.
+        </p>
+        <div class="dimensions">
+          <span>Overall envelope: 182.92 × 190.30 × 134.40 mm</span>
+          <span>Manufacturing: FDM 3D printing</span>
+          <span>CAD: Autodesk Fusion 360</span>
+        </div>
+
+        <div class="process">
+          <div class="step"><b>01 — Define</b>Fit a TV support into a constrained tabletop footprint.</div>
+          <div class="step"><b>02 — Design</b>Create an initial structure with hexagonal weight-reduction features.</div>
+          <div class="step"><b>03 — Analyze</b>Slice the model and compare print time, filament use, and cost.</div>
+          <div class="step"><b>04 — Iterate</b>Remove inefficient geometry and let slicer infill create the internal structure.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iterations">
+      <div class="wrap">
+        <h2>Design iterations</h2>
+        <p class="muted">
+          The visual cutouts seemed efficient from a CAD perspective, but they created many additional printed walls.
+          The redesign preserved the external form while simplifying the wall geometry.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <img src="assets/iteration-1-hex-front.png" alt="First TV stand iteration with hexagonal cutouts">
+            <div class="body">
+              <span class="badge">Iteration 1</span>
+              <h3>Hexagonal cutouts</h3>
+              <p class="muted">Designed to reduce apparent material volume and weight while retaining structural support.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="assets/iteration-2-solid-front.png" alt="Second TV stand iteration with solid walls">
+            <div class="body">
+              <span class="badge">Iteration 2</span>
+              <h3>Solid walls + slicer infill</h3>
+              <p class="muted">Simplified geometry so the slicer could generate a more efficient internal infill structure.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <article class="card">
+            <img src="assets/iteration-1-hex-rear.png" alt="Rear view of first TV stand iteration">
+          </article>
+          <article class="card">
+            <img src="assets/iteration-2-solid-rear.png" alt="Rear view of second TV stand iteration">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <h2>Slicer results</h2>
+        <p class="muted">
+          Both designs were evaluated in the slicer. The second iteration reduced filament use by 177.14 g and
+          reduced estimated print time by 32 hours and 5 minutes.
+        </p>
+
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Iteration 1</th><th>Iteration 2</th><th>Improvement</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Filament mass</td><td>508.71 g</td><td>331.57 g</td><td>−177.14 g (34.8%)</td></tr>
+            <tr><td>Filament length</td><td>170.56 m</td><td>111.17 m</td><td>−59.39 m (34.8%)</td></tr>
+            <tr><td>Extruded volume</td><td>410,252.26 mm³</td><td>267,395.32 mm³</td><td>−142,856.94 mm³ (34.8%)</td></tr>
+            <tr><td>Estimated cost</td><td>$10.17</td><td>$6.63</td><td>−$3.54 (34.8%)</td></tr>
+            <tr><td>Estimated print time</td><td>2d 17h 47m</td><td>1d 9h 42m</td><td>−1d 8h 05m (48.8%)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2" style="margin-top:24px">
+          <article class="card">
+            <img src="assets/slicer-iteration-1.png" alt="Slicer statistics for hexagonal iteration">
+            <div class="body"><span class="badge">Iteration 1 slicer output</span></div>
+          </article>
+          <article class="card">
+            <img src="assets/slicer-iteration-2.png" alt="Slicer statistics for solid-wall iteration">
+            <div class="body"><span class="badge">Iteration 2 slicer output</span></div>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>Key result:</strong> the redesign cut estimated print time from 65 h 47 min to 33 h 42 min,
+          a <strong>48.8% reduction</strong>, while also reducing estimated filament use and cost by about
+          <strong>34.8%</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section id="takeaways">
+      <div class="wrap">
+        <h2>Engineering takeaway</h2>
+        <p class="muted">
+          This project reinforced an important design-for-additive-manufacturing lesson: a shape that appears
+          lightweight in CAD is not automatically efficient to print. In FDM, added holes and small features can
+          increase perimeter count and toolpath complexity. Using slicer feedback as a design input led to a simpler,
+          faster, and less expensive part.
+        </p>
+        <p class="muted">
+          The project also demonstrates an iterative workflow: define a need, create a prototype, analyze manufacturing
+          output, identify an unexpected tradeoff, and redesign using measured results.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Compact 3D-Printed TV Stand · Fusion 360 · FDM Design for Additive Manufacturing
+    </div>
+  </footer>
+</body>
+</html>

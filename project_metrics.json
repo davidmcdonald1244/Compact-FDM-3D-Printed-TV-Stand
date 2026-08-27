@@ -1,0 +1,33 @@
+{
+  "overall_dimensions_mm": [
+    182.92,
+    190.3,
+    134.4
+  ],
+  "iteration_1": {
+    "design": "Iteration 1 \u2014 Hexagonal cutouts",
+    "filament_g": 508.71,
+    "filament_m": 170.56,
+    "filament_mm3": 410252.26,
+    "estimated_cost": 10.17,
+    "print_time": "2d 17h 47m",
+    "print_minutes": 3947
+  },
+  "iteration_2": {
+    "design": "Iteration 2 \u2014 Solid walls + slicer infill",
+    "filament_g": 331.57,
+    "filament_m": 111.17,
+    "filament_mm3": 267395.32,
+    "estimated_cost": 6.63,
+    "print_time": "1d 9h 42m",
+    "print_minutes": 2022
+  },
+  "reductions": {
+    "filament_g": 177.14,
+    "filament_percent": 34.8,
+    "cost_usd": 3.54,
+    "cost_percent": 34.8,
+    "print_time": "1d 8h 05m",
+    "print_time_percent": 48.8
+  }
+}
