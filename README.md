@@ -48,10 +48,4 @@ The second iteration removed the hexagonal openings and relied on the slicer's i
 - FDM 3D printing
 - Slicer-based print-time and material analysis
 
-## Project files
-
-- `index.html` — GitHub Pages project page
-- `assets/` — design and slicer screenshots
-- `data/print_metrics.csv` — collected comparison data
-- `data/project_metrics.json` — structured project metrics
 
