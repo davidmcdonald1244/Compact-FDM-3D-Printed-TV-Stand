@@ -24,13 +24,13 @@ I redesigned the stand without the hexagonal cutouts and compared the slicer res
 
 ## Iteration 1
 
-![First iteration with hexagonal cutouts](assets/iteration-1-hex-front.png)
+![First iteration with hexagonal cutouts](iteration-1-hex-front.png)
 
 The original design used repeating hexagonal openings as a lightweighting feature. Although the geometry removed visible material from the CAD model, the slicer generated many additional walls/perimeters around the openings.
 
 ## Iteration 2
 
-![Final solid-wall iteration](assets/iteration-2-solid-front.png)
+![Final solid-wall iteration](iteration-2-solid-front.png)
 
 The second iteration removed the hexagonal openings and relied on the slicer's internal infill strategy. This simplified the toolpath and produced a much more manufacturing-efficient design.
 
@@ -55,6 +55,3 @@ The second iteration removed the hexagonal openings and relied on the slicer's i
 - `data/print_metrics.csv` — collected comparison data
 - `data/project_metrics.json` — structured project metrics
 
-## GitHub Pages
-
-This repository is ready to publish as a static GitHub Pages site from the repository root.
